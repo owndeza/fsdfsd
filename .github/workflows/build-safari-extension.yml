@@ -1,0 +1,39 @@
+name: Build Safari Web Extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Validate extension manifest
+        shell: pwsh
+        run: |
+          $manifest = Get-Content extension/manifest.json -Raw | ConvertFrom-Json
+          if ($manifest.manifest_version -ne 3) { throw 'Expected Manifest V3' }
+          if (-not $manifest.content_scripts) { throw 'content_scripts is missing' }
+          if (-not (Test-Path extension/vendor/stockfish-19-lite-single.wasm)) { throw 'Stockfish WASM is missing' }
+
+      - name: Build distributable archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path extension/* -DestinationPath dist/worldchess-safari-web-extension.zip -CompressionLevel Optimal
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: worldchess-safari-web-extension
+          path: dist/worldchess-safari-web-extension.zip
+          if-no-files-found: error

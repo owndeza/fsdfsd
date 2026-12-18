@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Stockfish 19</title><link rel="stylesheet" href="panel.css"><body>
+<header><h1>Stockfish <b>19</b></h1><span id="engine-label">LOCAL · LITE</span></header>
+<div id="status" role="status">Запуск движка…</div>
+<div id="move">—</div><div id="details">Ожидание доски</div>
+<section id="mirror-section" hidden aria-label="Копия текущей доски">
+<div class="mini-heading"><span>Текущая позиция</span><span id="orientation-label">Белые снизу</span></div>
+<div class="mini-board"><div id="mini-squares"></div><svg id="mini-arrow" viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="mini-tip" markerWidth="3.5" markerHeight="3.5" refX="2.8" refY="1.75" orient="auto"><path d="M0,0 L3.5,1.75 L0,3.5 Z" fill="#ffcb58"/></marker></defs><line id="mini-line" hidden stroke="#ffcb58" stroke-width="20" stroke-linecap="round" marker-end="url(#mini-tip)"/></svg></div>
+</section>
+<p id="streamer-note" hidden>Стрелка только здесь. Панель видна при трансляции всего экрана или окна — оставь её вне захватываемой области.</p>
+<button id="retry" hidden>Повторить запуск движка</button>
+<details id="settings"><summary>Настройки</summary>
+<label>Blitz: автоматический ход <input type="checkbox" id="blitz"></label>
+<label>Blitz играет за <select id="blitzSide"><option value="w">Белых</option><option value="b">Чёрных</option></select></label>
+<label>Режим стримера <input type="checkbox" id="streamer"></label>
+<label>Мини-доска в панели <input type="checkbox" id="miniBoard"></label>
+<label>Стрелка на доске <input type="checkbox" id="showArrow" checked></label>
+<label>Подсказки для <select id="side"><option value="both">Обеих сторон</option><option value="w">Белых</option><option value="b">Чёрных</option></select></label>
+<label>Глубина <select id="depth"><option>12</option><option selected>16</option><option>20</option><option>24</option></select></label>
+<label>Лимит анализа <select id="timeMs"><option value="1000">1 сек.</option><option value="3000">3 сек.</option><option value="5000">5 сек.</option><option value="15000" selected>15 сек.</option></select></label>
+<label>Компактная панель <input type="checkbox" id="compact"></label>
+<button id="defaults">Сбросить настройки</button></details>
+<details><summary>Дополнительно: своя позиция</summary><p>Во время игры позиция восстанавливается автоматически. Это поле нужно только для ручной загрузки учебной позиции.</p><textarea id="fen" placeholder="FEN учебной позиции (необязательно)" spellcheck="false"></textarea><button id="apply">Загрузить свою позицию</button></details>
+<details><summary>Диагностика запуска</summary><pre id="diagnostics"></pre></details>
+<footer>В партиях с людьми подсказки и автоматические ходы нарушают правила chess.com.</footer>
+<script type="module" src="panel.js"></script></body></html>
+

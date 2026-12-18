@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "World Chess Assistant · Stockfish 19 v3.0.6",
+  "version": "3.0.6",
+  "minimum_chrome_version": "116",
+  "description": "Local board analysis with Stockfish 19, move arrows and explicit FEN synchronization.",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.worldchess.com/*",
+        "https://worldchess.com/*"
+      ],
+      "js": [
+        "worldchess-dom.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://worldchess.com/*",
+    "https://www.worldchess.com/*",
+    "https://api.worldchess.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html",
+        "panel.js",
+        "panel.css",
+        "tracker.js",
+        "mirror.js",
+        "engine-client.js",
+        "vendor/*"
+      ],
+      "matches": [
+        "https://www.worldchess.com/*",
+        "https://worldchess.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
